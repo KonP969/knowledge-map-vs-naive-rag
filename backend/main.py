@@ -2,15 +2,18 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from dotenv import load_dotenv
-from api.metrics import router as metrics_router
-from api.ingest import router as ingest_router
-from api.wiki import router as wiki_router
-from api.retrieval import router as retrieval_router
-from api.lint import router as lint_router
-from api.crawl import router as crawl_router
-from services.openai_client import MissingAPIKeyError
 
+# Load backend/.env BEFORE importing the routers: they read WIKI_DATA_DIR at import
+# time, so loading it later silently ignored the setting (see test_dotenv_loading.py).
 load_dotenv()
+
+from api.metrics import router as metrics_router  # noqa: E402
+from api.ingest import router as ingest_router  # noqa: E402
+from api.wiki import router as wiki_router  # noqa: E402
+from api.retrieval import router as retrieval_router  # noqa: E402
+from api.lint import router as lint_router  # noqa: E402
+from api.crawl import router as crawl_router  # noqa: E402
+from services.openai_client import MissingAPIKeyError  # noqa: E402
 
 app = FastAPI(title="Knowledge-Map RAG API", version="2.0.0")
 
