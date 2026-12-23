@@ -137,7 +137,7 @@ krawędzi. Bez bazy danych, bez usługi vector store. Przenośne, czytelne, diff
 
 | Warstwa | Technologia |
 |---|---|
-| Backend | FastAPI · Python 3.10+ |
+| Backend | FastAPI · Python 3.10–3.12 |
 | Frontend | React 19 · TypeScript · Vite · Tailwind |
 | LLM | OpenAI API (domyślnie `gpt-4o-mini` i `text-embedding-3-small`) |
 | Przechowywanie | Płaskie pliki — Markdown + JSONL |
@@ -146,7 +146,7 @@ krawędzi. Bez bazy danych, bez usługi vector store. Przenośne, czytelne, diff
 
 ### Wymagania
 
-- Python 3.10+
+- Python 3.10–3.12 (zalecany 3.12). Python 3.13+ jeszcze nie działa: przypięty `numpy==1.26.4` nie ma dla niego gotowych paczek, więc `pip install` kończy się błędem.
 - Node.js 18+
 - Klucz API OpenAI
 

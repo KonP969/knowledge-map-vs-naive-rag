@@ -136,7 +136,7 @@ no vector store service. Portable, readable, diffable.
 
 | Layer | Technology |
 |---|---|
-| Backend | FastAPI · Python 3.10+ |
+| Backend | FastAPI · Python 3.10–3.12 |
 | Frontend | React 19 · TypeScript · Vite · Tailwind |
 | LLM | OpenAI API (`gpt-4o-mini` and `text-embedding-3-small` by default) |
 | Storage | Flat files — Markdown + JSONL |
@@ -145,7 +145,7 @@ no vector store service. Portable, readable, diffable.
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.10–3.12 (3.12 recommended). Python 3.13+ does not work yet: the pinned `numpy==1.26.4` has no wheels for it, so `pip install` fails.
 - Node.js 18+
 - An OpenAI API key
 
